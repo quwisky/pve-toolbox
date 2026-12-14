@@ -101,14 +101,14 @@ jobs:
       - name: Run Release Please
         if: github.event_name == 'push'
         id: automatic
-        uses: googleapis/release-please-action@45996ed1f6d02564a971a2fa1b5860e934307cf7 # v5.0.0
+        uses: googleapis/release-please-action@668c1de704f17c706ec89857d41bc761a4835d9a # v5.0.2
         with:
           token: ${{ secrets.RELEASE_PLEASE_TOKEN }}
 
       - name: Run Release Please for requested version
         if: ${{ github.event_name == 'workflow_dispatch' && !inputs.repair_apt }}
         id: manual
-        uses: googleapis/release-please-action@45996ed1f6d02564a971a2fa1b5860e934307cf7 # v5.0.0
+        uses: googleapis/release-please-action@668c1de704f17c706ec89857d41bc761a4835d9a # v5.0.2
         with:
           token: ${{ secrets.RELEASE_PLEASE_TOKEN }}
           release-as: ${{ inputs.release_as }}
