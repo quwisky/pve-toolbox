@@ -101,14 +101,14 @@ jobs:
       - name: Run Release Please
         if: github.event_name == 'push'
         id: automatic
-        uses: googleapis/release-please-action@45996ed1f6d02564a971a2fa1b5860e934307cf7 # v5.0.0
+        uses: googleapis/release-please-action@551209b7dd10cb61b2fbcdce28aa097d1e689759 # v5.0.3
         with:
           token: ${{ secrets.RELEASE_PLEASE_TOKEN }}
 
       - name: Run Release Please for requested version
         if: ${{ github.event_name == 'workflow_dispatch' && !inputs.repair_apt }}
         id: manual
-        uses: googleapis/release-please-action@45996ed1f6d02564a971a2fa1b5860e934307cf7 # v5.0.0
+        uses: googleapis/release-please-action@551209b7dd10cb61b2fbcdce28aa097d1e689759 # v5.0.3
         with:
           token: ${{ secrets.RELEASE_PLEASE_TOKEN }}
           release-as: ${{ inputs.release_as }}
@@ -546,7 +546,7 @@ jobs:
           rsync -a --exclude .git apt-repo/ site/apt/
 
       - name: Upload Pages artifact
-        uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5.0.0
+        uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5.0.1
         with:
           path: release-source/site
 
